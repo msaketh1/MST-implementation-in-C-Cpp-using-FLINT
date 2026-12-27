@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "kerr-mst: the Mano-Suzuki-Takasugi method for Kerr black holes in C and C++"
-message: "If you use this code, please cite the paper below and the Black Hole Perturbation Toolkit (https://bhptoolkit.org)."
+title: "MST implementation in C/C++ using FLINT"
+message: "If you use this code, please cite the paper below, the Black Hole Perturbation Toolkit (https://bhptoolkit.org) and FLINT (https://flintlib.org)."
 type: software
 authors:
   - given-names: M. V. S.
@@ -34,3 +34,20 @@ references:
     authors:
       - name: "Black Hole Perturbation Toolkit"
     doi: 10.5281/zenodo.8090680
+  - type: software
+    title: "FLINT: Fast Library for Number Theory"
+    authors:
+      - name: "The FLINT team"
+    url: "https://flintlib.org"
+  - type: article
+    title: "Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic"
+    authors:
+      - given-names: Fredrik
+        family-names: Johansson
+    journal: "IEEE Transactions on Computers"
+    volume: 66
+    issue: 8
+    start: 1281
+    end: 1292
+    year: 2017
+    doi: 10.1109/TC.2017.2690633

@@ -1,7 +1,7 @@
-# kerr-mst
+# MST implementation in C/C++ using FLINT
 
 The Mano–Suzuki–Takasugi (MST) method for perturbations of Kerr black holes, in **C** and
-C++ with arbitrary-precision ball arithmetic.
+C++, using the arbitrary-precision ball arithmetic of [FLINT](https://flintlib.org).
 
 For a gravitational wave of frequency ω scattering off a black hole of spin *a*, the code
 computes, mode by mode,
@@ -109,6 +109,10 @@ python python/plot_scattering.py --help
   2 × 10<sup>−15</sup> (C at 256 bits with a target of 100). With *a* = 0 as well, the
   differential cross sections at θ = 1 and 2.5 rad agree to better than 0.1%; most of the
   difference comes from how the two versions cut off the sums over *l*.
+- Backscattering against [Dolan (2008)](https://arxiv.org/abs/0801.3805): for *a* = 0.999 at
+  Mω = 0.945, |*g*(π)|² = 34.8 (Dolan: about 35); for *a* = 0 at Mω = 0.3, 1.205 (about 1.2);
+  for *a* = ±0.8 at Mω = 0.01, 1.0326 and 0.9686 (long-wavelength limit 1 + 4*a*ω: 1.032 and
+  0.968).
 
 ## Limitations
 
@@ -128,13 +132,30 @@ python python/plot_scattering.py --help
 - **M. V. S. Saketh**: C and C++ code.
 - **Rajes Ghosh** and **Anuj Mishra**, co-authors of the paper: the Python analysis, with
   M. V. S. Saketh. Anuj Mishra also adapted the two C++ programs for batch runs.
-- [FLINT/Arb](https://flintlib.org), [LAPACK](https://www.netlib.org/lapack/),
+- **[FLINT](https://flintlib.org)**, which includes Arb: all arbitrary-precision arithmetic.
+- [LAPACK](https://www.netlib.org/lapack/),
   [Eigen](https://eigen.tuxfamily.org) and [PyCBC](https://pycbc.org).
+- Claude (Anthropic) was used to clean up the git repository and to make the commits.
 
 The method is due to S. Mano, H. Suzuki and E. Takasugi
 ([1996](https://doi.org/10.1143/PTP.96.549)) and S. Mano and E. Takasugi
 ([1997](https://doi.org/10.1143/PTP.97.213)); see the review by
 [M. Sasaki and H. Tagoshi](https://doi.org/10.12942/lrr-2003-6).
+
+## Citing
+
+If you use this code, please cite the paper and the packages it builds on:
+
+- M. V. S. Saketh, R. Ghosh and A. Mishra, *Strong-field gravitational-wave lensing in the Kerr
+  background*, [Phys. Rev. D 113, 084056 (2026)](https://doi.org/10.1103/9bxg-sqn5).
+- Black Hole Perturbation Toolkit, [bhptoolkit.org](https://bhptoolkit.org).
+- The FLINT team, *FLINT: Fast Library for Number Theory*, [flintlib.org](https://flintlib.org).
+- F. Johansson, *Arb: efficient arbitrary-precision midpoint-radius interval arithmetic*,
+  [IEEE Transactions on Computers 66, 1281 (2017)](https://doi.org/10.1109/TC.2017.2690633).
+
+The definitions of *f* and *g* and the series reduction follow S. R. Dolan, *Scattering and
+absorption of gravitational plane waves by rotating black holes*,
+[Class. Quantum Grav. 25, 235002 (2008)](https://doi.org/10.1088/0264-9381/25/23/235002).
 
 ## Licence
 
