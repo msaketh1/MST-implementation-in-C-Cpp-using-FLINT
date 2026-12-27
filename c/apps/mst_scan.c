@@ -133,7 +133,7 @@ int main(int argc, char* argv[]) {
           reC(rec, eva, grp, m, oprec);
         } else {
           int tev=l*(l+1)-s*(s+1);
-          arb_set_si(rec, (tev-2)*tev);
+          arb_set_si(rec, (tev+2)*tev); // (l-1) l (l+1) (l+2)
         }
         arb_mul_si(tarb, wrp, 12, oprec);
         acb_set_arb_arb(phP1, rec, tarb);
