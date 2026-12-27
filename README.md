@@ -21,6 +21,11 @@ Phys. Rev. D 113, 084056 (2026)](https://doi.org/10.1103/9bxg-sqn5)
 ([arXiv:2511.23110](https://arxiv.org/abs/2511.23110)). The C version is a later rewrite
 that calls FLINT/Arb directly.
 
+![Differential cross section for a = 0.99M and -0.99M](docs/cross_section.png)
+
+*Differential cross section for on-axis incidence at Mω = 1, computed with the C programs:
+`examples/cross_section.sh`.*
+
 ## C library
 
 Needs [FLINT](https://flintlib.org) ≥ 3.0 (which includes Arb) and LAPACKE. On Ubuntu 24.04:
@@ -101,7 +106,9 @@ python python/plot_scattering.py --help
   0, 0.8, −0.99 and 0.999.
 - For *l* = 2–70, *m* = 2, *a* = 0.8 and −0.99, and four frequencies from Mω = 0.2 to 2, the C
   and C++ versions agree on λ, ν and B<sub>ref</sub>/B<sub>inc</sub> to better than
-  2 × 10<sup>−15</sup> (C at 256 bits with a target of 100).
+  2 × 10<sup>−15</sup> (C at 256 bits with a target of 100). With *a* = 0 as well, the
+  differential cross sections at θ = 1 and 2.5 rad agree to better than 0.1%; most of the
+  difference comes from how the two versions cut off the sums over *l*.
 
 ## Limitations
 
@@ -111,13 +118,6 @@ python python/plot_scattering.py --help
   incidence, but `scattering_amplitudes` does not sum them.
 - The C `scattering_amplitudes` evaluates harmonics at the target precision given to
   `mst_scan`. With *l* up to 70, use 100 bits.
-
-Two known errors in the C programs (the library and the C++ version are not affected):
-
-- For *a* = 0, `mst_scan` uses a wrong Teukolsky–Starobinsky constant, so the phases, the
-  absorption cross section, *f* and *g* are wrong.
-- For *a* ≠ 0, *g* is evaluated with spherical instead of spheroidal harmonics.
-
 
 ## Credits
 
