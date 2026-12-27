@@ -1,0 +1,5 @@
+numpy
+scipy
+matplotlib
+# only for the waveforms and the match in lensed_waveform.py:
+pycbc

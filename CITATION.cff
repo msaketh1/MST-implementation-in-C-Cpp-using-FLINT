@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: "kerr-mst: the Mano-Suzuki-Takasugi method for Kerr black holes in C and C++"
+message: "If you use this code, please cite the paper below and the Black Hole Perturbation Toolkit (https://bhptoolkit.org)."
+type: software
+authors:
+  - given-names: M. V. S.
+    family-names: Saketh
+    orcid: "https://orcid.org/0000-0003-2777-7891"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Strong-field gravitational-wave lensing in the Kerr background"
+  authors:
+    - given-names: M. V. S.
+      family-names: Saketh
+    - given-names: Rajes
+      family-names: Ghosh
+    - given-names: Anuj
+      family-names: Mishra
+  journal: "Physical Review D"
+  volume: 113
+  issue: 8
+  start: "084056"
+  year: 2026
+  doi: 10.1103/9bxg-sqn5
+references:
+  - type: software
+    title: "Teukolsky (Black Hole Perturbation Toolkit)"
+    authors:
+      - name: "Black Hole Perturbation Toolkit"
+    doi: 10.5281/zenodo.7037850
+  - type: software
+    title: "SpinWeightedSpheroidalHarmonics (Black Hole Perturbation Toolkit)"
+    authors:
+      - name: "Black Hole Perturbation Toolkit"
+    doi: 10.5281/zenodo.8090680
