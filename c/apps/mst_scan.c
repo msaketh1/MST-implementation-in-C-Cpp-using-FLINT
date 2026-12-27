@@ -6,7 +6,7 @@
  *                    contribution to the absorption cross section, for each mode
  *   cMST_fg_*.txt    coefficients of the scattering amplitudes f and g for a
  *                    gravitational wave of unit amplitude incident at angle gamma to
- *                    the spin axis; f is re-expanded in spherical harmonics
+ *                    the spin axis, re-expanded in spherical harmonics
  * With on-axis = 1 only m = 2 is computed, which is all that contributes for gamma = 0.
  */
 #include "mst.h"
@@ -198,7 +198,18 @@ int main(int argc, char* argv[]) {
         if (l%2) {
           acb_neg(tacb, tacb);
         }
-        acb_mul(glm+accessor(l, m, lmin, toggle), tacb, val0, prec); //rglm
+        acb_mul(tacb, tacb, val0, prec); //rglm
+        if (arb_contains_zero(grp)) {
+          acb_set(glm+accessor(l, m, lmin, toggle), tacb);
+        } else {
+          for (int i=0; i<sphexp.size; i++) {
+            int index=accessor(i+sphexp.llow, m, lmin, toggle);
+            if (index<fgsz && index>=0) {
+              arb_set_d(tarb, sphexp.evec[i]);
+              acb_addmul_arb(glm+index, tacb, tarb, oprec);
+            }
+          }
+        }
 
         fprintf(out, "%d %d %d %f %s ", s, l, m, wcurr, a);
         arb_fprintn(out, eva, oprec/3, ARB_STR_NO_RADIUS);
